@@ -1,0 +1,108 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>お気に入り施設の比較 | 千葉県特養マップ</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#193930;background:#f3f7f5}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #d9e5dd;padding:18px max(18px,calc((100vw - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:23px}a{color:#086e51}button,input,select,textarea{font:inherit}button{cursor:pointer}.btn{border:1px solid #c9d9d0;border-radius:8px;background:#fff;color:#215d48;padding:8px 12px;font-weight:700}.btn:hover{background:#edf7f1}.btn-danger{color:#a33f3f;border-color:#e5cccc}.btn:disabled{opacity:.4;cursor:default}main{max-width:1240px;margin:auto;padding:22px 18px 70px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}.actions input{min-width:190px;flex:1;max-width:310px}.actions input,.actions select{border:1px solid #cad9d0;padding:9px;border-radius:8px;background:white}.actions select{max-width:220px}.actions label{font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}.actions label input{accent-color:#167a60;min-width:0}.count{font-size:13px;color:#58766a;margin-right:auto}.workspace-note{display:grid;grid-template-columns:1fr minmax(220px,420px);gap:15px;align-items:start;margin-bottom:19px}.note-panel{grid-column:2;background:#fff;border:1px solid #d8e5db;border-radius:12px;padding:12px}.note-panel label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}.note-panel textarea{width:100%;height:100px;min-height:70px;padding:9px;border:1px solid #cddbd1;border-radius:8px;resize:vertical;font-size:13px;line-height:1.55}.note-status{font-size:11px;color:#75897e;text-align:right}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px}.card{background:#fff;border:1px solid #dce7df;border-radius:12px;padding:16px;box-shadow:0 2px 10px #143c2010;display:flex;flex-direction:column;gap:9px;break-inside:avoid;page-break-inside:avoid}.card h2{font-size:16px;line-height:1.4;margin:0}.category{font-size:12px;color:#58766a}.wait{align-self:flex-start;display:inline-block;padding:5px 10px;background:#e7effb;color:#285aa1;border-radius:20px;font-size:12px;font-weight:800}.fields{display:grid;grid-template-columns:84px 1fr;gap:8px 7px;margin:5px 0;font-size:12px}.fields dt{color:#718578}.fields dd{margin:0;overflow-wrap:anywhere}.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;font-size:12px}.remove{border:1px solid #f0caca;border-radius:7px;color:#a44040;background:#fff;padding:7px;font-size:12px;align-self:flex-end}.shared-note{border-top:1px solid #e0e9e3;margin-top:4px;padding-top:8px}.shared-note h3{font-size:12px;margin:0 0 5px;color:#385b4b}.shared-note .memo-body{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#394e43;min-height:1.2em}.memo-message{font-size:11px;color:#7b8c82}.empty{padding:50px 20px;text-align:center;border:1px dashed #bacdc1;border-radius:12px;background:#fff;color:#6d8175}.error{color:#a33f3f;font-size:12px}.hide-shared .shared-note,.hide-personal .note-panel{display:none!important}.print-only,.print-memo-body{display:none}#auth-status{font-size:12px;color:#697e73}
+@media(max-width:700px){.workspace-note{display:block}.note-panel{margin-left:0}header{padding:16px}h1{font-size:19px}}
+@media print{@page{size:A4;margin:12mm}html,body{background:#fff!important;color:#111!important}header{padding:0 0 9px;border-bottom:1px solid #888}main{max-width:none;padding:10px 0}header a,.actions,.remove,.links,.note-status,#auth-status,.no-print{display:none!important}.print-only{display:block!important;font-size:11px}.workspace-note{display:block;margin:0 0 12px}.note-panel{width:100%;border:1px solid #bbb;box-shadow:none}.note-panel textarea{display:none!important}.print-memo-body{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}.card{box-shadow:none;border:1px solid #aaa;padding:11px;gap:6px}#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wait{background:#edf0f3!important;color:#222!important;print-color-adjust:exact}.shared-note{font-size:11px}h1{font-size:19px}}
+
+/* v1.2.21: compact desktop comparison layout; controls and private memo share a row. */
+@media screen and (min-width:850px){
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);column-gap:16px;row-gap:8px;padding-top:14px}
+ .actions{grid-column:1;grid-row:1;align-self:start;margin:0;gap:7px 9px}
+ .actions input{min-width:150px;max-width:270px;padding:7px 9px}
+ .actions select{padding:7px 9px;max-width:180px}
+ .actions .count{margin-right:0}
+ .workspace-note{grid-column:2;grid-row:1;display:block;margin:0;align-self:start}
+ .note-panel{padding:9px 11px;border-radius:10px}
+ .note-panel label{margin-bottom:4px;font-size:12px}
+ .note-panel textarea{height:61px;min-height:55px;padding:6px 8px;line-height:1.35}
+ #auth-status,#status,.print-only,#cards{grid-column:1/-1}
+ #auth-status{grid-row:2;min-height:0}
+ #status{grid-row:3}
+ #cards{grid-row:4}
+ .card{padding:12px;gap:6px}
+ .fields{gap:5px 7px;margin:3px 0}
+ .links{gap:7px}
+}
+@media screen and (min-width:850px) and (max-width:1100px){
+ main{grid-template-columns:minmax(0,1fr) 285px}
+ .actions input{max-width:210px}
+}
+@media screen and (max-width:849px){
+ .workspace-note{display:block;margin:0 0 10px}
+ .note-panel{margin:0;padding:10px}
+ .note-panel textarea{height:65px;min-height:55px}
+ main{padding-top:14px}
+}
+@media print{
+ main{display:block!important}
+ .workspace-note{display:block!important;margin-bottom:10px}
+ .note-panel{padding:8px!important}
+ #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* v1.2.22: compact toolbar, wider memo and aligned action buttons */
+@media screen and (min-width:850px){
+ main{grid-template-columns:minmax(0,1fr) minmax(470px,1fr);column-gap:14px}
+ .actions{min-width:0;align-content:start}
+ .actions input{flex:1 1 155px;min-width:135px;max-width:235px}
+ .actions select{flex:0 1 165px;min-width:130px}
+ .actions label{font-size:12px}
+ .workspace-note{display:flex;align-items:flex-start;gap:10px;min-width:0}
+ .note-actions{display:flex;gap:7px;flex:0 0 auto;align-items:center;padding-top:2px}
+ .note-actions .btn{padding:7px 9px;font-size:12px;white-space:nowrap}
+ .note-panel{flex:1 1 0;min-width:0}
+ .note-panel textarea{height:67px;min-height:60px}
+}
+@media screen and (min-width:850px) and (max-width:1090px){
+ main{grid-template-columns:minmax(0,1fr) minmax(405px,1fr)}
+ .note-actions{flex-direction:column;align-items:stretch;padding-top:0}
+ .note-actions .btn{padding:5px 8px}
+}
+@media screen and (max-width:849px){
+ .workspace-note{display:flex;flex-direction:column;gap:8px}
+ .note-actions{display:flex;gap:8px}
+ .note-panel{width:100%}
+}
+@media print{.note-actions{display:none!important}.workspace-note{display:block!important}}
+
+/* v1.2.23: two rows of controls at left; full-width personal memo on the right. */
+@media screen and (min-width:950px){
+ main{grid-template-columns:minmax(0,41fr) minmax(0,59fr);column-gap:16px;row-gap:8px}
+ .actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;justify-content:start}
+ .actions-main,.actions-secondary{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0}
+ .actions-main input{flex:1 1 0;min-width:100px;max-width:none;width:0}
+ .actions-main select{flex:0 0 165px;min-width:0;max-width:none}
+ .actions-main .count{flex:0 0 auto;margin:0;white-space:nowrap}
+ .actions-secondary{gap:11px}
+ .actions-secondary .btn{font-size:12px;padding:7px 9px;flex:0 0 auto;white-space:nowrap}
+ .actions-secondary label{font-size:12px;flex:0 0 auto;white-space:nowrap}
+ .workspace-note{display:block;min-width:0}
+ .note-panel{width:100%;padding:9px 12px}
+ .note-panel textarea{height:70px;min-height:62px}
+}
+@media screen and (min-width:950px) and (max-width:1240px){
+ .actions-main select{flex-basis:145px}
+ .actions-main,.actions-secondary{gap:6px}
+ .actions-secondary .btn{padding:6px 7px;font-size:11px}
+ .actions-secondary label{font-size:11px}
+}
+@media screen and (max-width:949px){
+ main{display:block}
+ .actions{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ .actions-main,.actions-secondary{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ .actions-main input{flex:1 1 180px;min-width:145px}
+ .actions-secondary .btn{font-size:12px;padding:7px 9px}
+ .workspace-note{display:block;margin-bottom:12px}
+ .note-panel{width:100%}
+}
+/* Images only appear after reviewed thumbnail URLs are added to facility-images.json.
+   Lazy loading prevents missing/slow images from blocking card rendering. */
+.facility-photo{width:100%;height:145px;display:block;object-fit:cover;border-radius:8px;background:#eef3f0}
+.facility-photo-wrap{margin:-3px -3px 3px;overflow:hidden;border-radius:9px}
+@media print{.facility-photo{height:110px;print-color-adjust:exact}}
+</style></head><body><header><h1>♥ お気に入り施設一覧</h1><div><a href="./index.html">← 特養マップに戻る</a></div></header><main>
+<div class="actions no-print"><div class="actions-main"><input id="search" type="search" placeholder="施設名・住所で絞り込み" aria-label="お気に入り施設の検索"><select id="sort" aria-label="並び替え"><option value="saved">登録が新しい順</option><option value="name">施設名順</option><option value="wait">待機人数が少ない順</option></select><span id="count" class="count"></span></div><div class="actions-secondary"><button id="print" type="button" class="btn" aria-label="印刷">🖨 印刷</button><button id="clear" type="button" class="btn btn-danger">すべて解除</button><label><input id="show-personal" type="checkbox" checked>個人メモを表示</label><label><input id="show-shared" type="checkbox" checked>施設メモを表示</label></div></div>
+<div id="auth-status" role="status"></div><div class="workspace-note"><section class="note-panel"><label for="personal-note">個人メモ</label><textarea id="personal-note" maxlength="20000" placeholder="比較する際の確認事項・見学候補など"></textarea><div class="print-memo-body" id="print-memo-text"></div><div class="note-status" id="note-status">このPC内に自動保存</div></section></div>
+<p class="print-only">千葉県 特養マップ／お気に入り施設比較</p><div id="status" role="status"></div><section id="cards" aria-label="お気に入り施設の比較カード"></section></main>
+<script src="./favorites.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="./firebase-config.js"></script><script src="./staff-login-config.js"></script>
+<script src="./favorites-page.js"></script></body></html>
