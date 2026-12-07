@@ -147,6 +147,11 @@ const addressBox=document.createElement('form');addressBox.className='address-se
 document.querySelector('.top h1').insertAdjacentElement('afterend',addressBox);
 const favoritesOpen=document.createElement('button');favoritesOpen.type='button';favoritesOpen.id='open-favorites';favoritesOpen.className='secondary';favoritesOpen.innerHTML='<span class="favorites-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></span><span class="favorites-label">お気に入りを表示 (0)</span>';favoritesOpen.style.cssText='display:block;width:100%;margin:-4px 0 14px;text-align:left;font-weight:750;padding-left:12px;line-height:1.45';addressBox.insertAdjacentElement('afterend',favoritesOpen);
 const favoritesClear=document.createElement('button');favoritesClear.type='button';favoritesClear.className='secondary';favoritesClear.innerHTML='<span class="favorites-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></span><span class="favorites-label">お気に入りを解除</span>';favoritesClear.style.cssText='display:block;width:100%;margin:-9px 0 14px;text-align:left;color:#a44747;border-color:#edcccc;font-size:12px;line-height:1.45;padding-left:12px';favoritesOpen.insertAdjacentElement('afterend',favoritesClear);favoritesClear.addEventListener('click',()=>{const num=Object.keys(window.TokuyoFavorites?.read()||{}).length;const note=localStorage.getItem('tokuyo-favorites-personal-note-v1')||'';if(!num&&!note)return alert('解除するお気に入りはありません。');if(!confirm(num+'件のお気に入りをすべて解除し、一覧の個人メモも消去します。よろしいですか？'))return;try{window.TokuyoFavorites.clear();localStorage.removeItem('tokuyo-favorites-personal-note-v1');updateFavoritesCount()}catch(e){alert('解除に失敗しました：'+e.message)}});
+const favoritesOnlyButton=document.createElement('button');favoritesOnlyButton.id='favorites-map-only';favoritesOnlyButton.className='secondary';favoritesOnlyButton.type='button';favoritesOnlyButton.style.cssText='width:100%;margin:-9px 0 14px;text-align:left;padding-left:12px;display:flex;align-items:center;gap:8px';favoritesOnlyButton.innerHTML='<span aria-hidden="true" style="font-size:16px">♥</span><span class="favorites-map-filter-label">お気に入りのみ地図に表示：OFF</span>';favoritesClear.insertAdjacentElement('afterend',favoritesOnlyButton);
+const favoritesMapFilterKey='tokuyo-favorites-map-only-v1';let favoritesMapOnly=localStorage.getItem(favoritesMapFilterKey)==='1';
+function updateFavoritesMapOnly(){favoritesOnlyButton.querySelector('.favorites-map-filter-label').textContent='お気に入りのみ地図に表示：'+(favoritesMapOnly?'ON':'OFF');favoritesOnlyButton.setAttribute('aria-pressed',String(favoritesMapOnly));favoritesOnlyButton.style.background=favoritesMapOnly?'#e5f4eb':'#fff';favoritesOnlyButton.style.color=favoritesMapOnly?'#11684a':'#276b56'}
+favoritesOnlyButton.addEventListener('click',()=>{favoritesMapOnly=!favoritesMapOnly;try{localStorage.setItem(favoritesMapFilterKey,favoritesMapOnly?'1':'0')}catch(e){console.warn(e)}updateFavoritesMapOnly();draw(favoritesMapOnly)});
+updateFavoritesMapOnly();
 const favStyle=document.createElement('style');favStyle.textContent='#open-favorites,.tokuyo-favorites-clear{display:flex!important;align-items:center;gap:5px;box-sizing:border-box}.favorites-icon{display:inline-flex;width:18px;min-width:18px;height:18px;align-items:center;justify-content:center;line-height:1}.favorites-icon svg{display:block;width:17px;height:17px;flex:0 0 17px}.favorites-label{display:inline-block;line-height:1.45}.tokuyo-favorites-clear .favorites-label{font-size:12px}';document.head.append(favStyle);favoritesClear.classList.add('tokuyo-favorites-clear');
 favoritesOpen.addEventListener('click',()=>{const url=new URL('./favorites.html',location.href).href;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove()});
 function updateFavoritesCount(){favoritesOpen.querySelector('.favorites-label').textContent='お気に入りを表示 ('+Object.keys(window.TokuyoFavorites?.read()||{}).length+')'}
@@ -309,6 +314,7 @@ const popupStyle=document.createElement('style');popupStyle.textContent=`
 .facility-popup .facility-popup-wait.highest{background:#a84471;color:#fff;border-color:#a84471}
 .facility-popup .facility-popup-wait.unknown{background:#84968a;color:#fff;border-color:#84968a}
 .facility-popup .facility-popup-date{margin:2px 0 12px;padding-bottom:3px;color:#38564b;font-size:12px}
+.facility-popup .manual-wait-line{margin:-8px 0 9px;color:#976017;font-size:12px;font-weight:600}.facility-popup .manual-wait-edit{border:1px solid #b8d1c3;border-radius:5px;background:#fff;padding:2px 7px;font-size:11px;cursor:pointer;margin-left:5px}.facility-popup .manual-wait-form{border:1px solid #d1e4d8;background:#f7fbf8;border-radius:7px;padding:9px;margin:7px 0}.facility-popup .manual-wait-form label{display:block;font-size:12px;font-weight:650}.facility-popup .manual-wait-form input{width:95px;margin:5px 6px 5px 0;padding:6px;border:1px solid #cad9ce;border-radius:5px}.facility-popup .manual-wait-form button{padding:5px 8px;margin-right:5px}.facility-popup .manual-wait-status{font-size:11px;color:#7b4c2c}
 .facility-popup .facility-popup-address,.facility-popup .facility-popup-phone,.facility-popup .facility-popup-capacity{margin:4px 0;color:#53685d}
 .facility-popup .popup-link-row{margin:8px 0 0}
 .facility-popup .popup-link{display:inline-flex;align-items:center;gap:6px;max-width:100%;text-decoration:none;vertical-align:middle;line-height:1.6}
@@ -395,7 +401,7 @@ function repositionSharedMarkers(){
 map.on('zoomend',repositionSharedMarkers);
 draw=function(fit=false){
  markers.clearLayers();placedMarkers=[];const q=$('q').value.toLowerCase(),city=$('city').value;
- const visible=all.filter(x=>(!q||(x.name+x.address).toLowerCase().includes(q))&&(!city||x.city===city)&&(!regionalOnly||x.type==='地域密着型特養')&&(!selectedRooms.size||(x.roomTypes||[]).some(type=>selectedRooms.has(type)))&&(!selectedWaits.size||selectedWaits.has(level(x.wait)))&&(!selectedDates.size||selectedDates.has(dateBucket(x.publishedAt))));
+ const visible=all.map(f=>window.TokuyoManualWaiting?.apply(f)||f).filter(x=>(!favoritesMapOnly||window.TokuyoFavorites?.isFavorite(x))&&(!q||(x.name+x.address).toLowerCase().includes(q))&&(!city||x.city===city)&&(!regionalOnly||x.type==='地域密着型特養')&&(!selectedRooms.size||(x.roomTypes||[]).some(type=>selectedRooms.has(type)))&&(!selectedWaits.size||selectedWaits.has(level(x.wait)))&&(!selectedDates.size||selectedDates.has(dateBucket(x.publishedAt))));
  document.getElementById('filtered-facility-count').textContent=`該当 ${visible.length}施設`;
  const bounds=[];
  for(const f of visible){
@@ -411,7 +417,7 @@ draw=function(fit=false){
   const detailLink=detailURL?`<p class="popup-link-row"><a class="popup-link" href="${detailURL}" target="_blank" rel="noopener noreferrer"><span class="popup-link-icon" aria-hidden="true">🏛</span><span>厚労省の施設詳細を確認</span><span class="popup-link-arrow" aria-hidden="true">↗</span></a></p>`:'';
   const websiteLink=`<div class="facility-website-line" data-site-key="${esc(siteKey)}"><p class="popup-link-row facility-website-link">${bestWebsite&&/^https?:\/\//.test(bestWebsite)?`<a class="popup-link" href="${esc(bestWebsite)}" target="_blank" rel="noopener noreferrer"><span class="popup-link-icon" aria-hidden="true">🌐</span><span>施設の公式サイト</span><span class="popup-link-arrow" aria-hidden="true">↗</span></a>`:'<span>公式サイト未登録</span>'}</p><button class="facility-site-edit" type="button" title="公式サイトURLを編集" aria-label="公式サイトURLを編集">✎</button></div><div class="facility-site-form-host"></div>`;
   const m=L.marker([f.lat,f.lng],{icon}).bindTooltip(`${esc(shortName)}｜待機 ${waiting}`,{direction:'top'})
-    .bindPopup(`<div class="popup facility-popup"><div class="facility-popup-head"><div class="facility-title-wrap"><button type="button" class="facility-favorite-button" aria-pressed="false" aria-label="お気に入りに登録" title="お気に入りに登録">♥</button><h3>${esc(shortName)}</h3></div><div class="facility-popup-wait ${cls}">${waitBadge}</div></div><p class="facility-popup-date"><b>厚労省 公表日時：${publishedText}</b></p><p class="facility-popup-address">${esc(f.address)}</p>${f.phone?`<p class="facility-popup-phone">電話：${esc(f.phone)}</p>`:''}${Number(f.capacity)>0?`<p class="facility-popup-capacity">定員：${esc(f.capacity)}人</p>`:'<p class="facility-popup-capacity">定員：未確認</p>'}${detailLink}${websiteLink}</div>`,{maxWidth:620,minWidth:310});
+    .bindPopup(`<div class="popup facility-popup"><div class="facility-popup-head"><div class="facility-title-wrap"><button type="button" class="facility-favorite-button" aria-pressed="false" aria-label="お気に入りに登録" title="お気に入りに登録">♥</button><h3>${esc(shortName)}</h3></div><div class="facility-popup-wait ${cls}">${waitBadge}</div></div><p class="facility-popup-date"><b>厚労省 公表日時：${publishedText}</b></p><div class="manual-wait-host"></div><p class="facility-popup-address">${esc(f.address)}</p>${f.phone?`<p class="facility-popup-phone">電話：${esc(f.phone)}</p>`:''}${Number(f.capacity)>0?`<p class="facility-popup-capacity">定員：${esc(f.capacity)}人</p>`:'<p class="facility-popup-capacity">定員：未確認</p>'}${detailLink}${websiteLink}</div>`,{maxWidth:620,minWidth:310});
   // Shared notes are loaded only after a staff member has signed in.
   m.on('popupopen',event=>{
     const container=event.popup.getElement()?.querySelector('.popup');
@@ -421,6 +427,8 @@ draw=function(fit=false){
       function paintFavorite(){if(!favoriteButton)return;const active=window.TokuyoFavorites.isFavorite(f);favoriteButton.textContent='♥';favoriteButton.setAttribute('aria-label',active?'お気に入りを解除':'お気に入りに登録');favoriteButton.title=active?'お気に入りを解除':'お気に入りに登録';favoriteButton.setAttribute('aria-pressed',String(active));favoriteButton.classList.toggle('is-favorite',active)}
       paintFavorite();
       favoriteButton?.addEventListener('click',()=>{try{window.TokuyoFavorites.set(f,!window.TokuyoFavorites.isFavorite(f));paintFavorite()}catch(err){alert('お気に入りを保存できませんでした：'+err.message)}});
+      // Waiting overrides are shared in Firestore, never written into the MHLW CSV.
+      if(window.TokuyoManualWaiting)window.TokuyoManualWaiting.mount(container,f);
       // Use the latest staff-editable URL, including changes made on another device.
       const current=window.TokuyoFacilityWebsites?.get(f.id,f.serviceCode||510)||defaultWebsite;
       const row=container.querySelector('.facility-website-link');
@@ -460,8 +468,22 @@ draw=function(fit=false){
  repositionSharedMarkers();updateLabelVisibility();
  if(fit&&bounds.length)map.fitBounds(bounds,{padding:[35,35],maxZoom:12});
 };
+// Rebuilding markers while an edit popup is open closes the form. Defer that redraw until popup close.
+let manualWaitingDrawPending=false;
+window.TokuyoManualWaiting?.onChange(()=>{
+ if(!all.length)return;
+ const activePopup=document.querySelector('.leaflet-popup');
+ if(activePopup){
+  if(!manualWaitingDrawPending){
+   manualWaitingDrawPending=true;
+   map.once('popupclose',()=>{manualWaitingDrawPending=false;if(all.length)draw(false)});
+  }
+  return;
+ }
+ draw(false);
+});
 const loading=document.createElement('div');loading.className='map-loading';loading.textContent='千葉県の施設情報を読み込み中…';document.querySelector('.map-wrap').append(loading);
 fetch('./facilities.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('施設一覧が取得できませんでした');return r.json()}).then(async data=>{
  all=data.facilities.filter(f=>Number.isFinite(f.lat)&&Number.isFinite(f.lng)).map(f=>({...f,wait:f.wait===0?null:f.wait,publishedAt:importedDates[`${f.id}:${f.serviceCode}`]||f.publishedAt,roomTypes:importedRooms[`${f.id}:${f.serviceCode}`]||f.roomTypes}));
- populate();draw(true);window.TokuyoOfficialPublicationsChanged=()=>draw(false);loading.remove();await refreshNewFacilities();await refreshPublicOfficialData();
+ populate();draw(true);window.addEventListener('tokuyo-favorites-changed',()=>{if(favoritesMapOnly)draw(false)});window.addEventListener('storage',e=>{if(e.key===window.TokuyoFavorites?.STORAGE_KEY&&favoritesMapOnly)draw(false);if(e.key===favoritesMapFilterKey){favoritesMapOnly=e.newValue==='1';updateFavoritesMapOnly();draw(false)}});window.TokuyoOfficialPublicationsChanged=()=>draw(false);loading.remove();await refreshNewFacilities();await refreshPublicOfficialData();
 }).catch(error=>{loading.textContent='データ読込エラー：再読み込みしてください';console.error(error)});
