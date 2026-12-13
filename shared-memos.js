@@ -61,7 +61,7 @@ window.addEventListener('storage',e=>{if(e.key===memoVisibilityKey){memoCollapse
 const css=document.createElement('style');css.textContent=`
 .popup .shared-memo{margin-top:12px;border-top:1px solid #d8e3dc;padding-top:10px;min-width:260px;font:12px/1.55 system-ui,sans-serif;color:#284c3b}
 .shared-memo h4{margin:0;font-size:13px}.shared-memo .memo-status{font-size:11px;color:#62796d;margin:5px 0;white-space:pre-wrap}
-.shared-memo textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #bad0c3;border-radius:8px;padding:11px;font:13px/1.75 system-ui,sans-serif;background:white;color:#263a30;height:118px;min-height:88px;max-height:42vh;resize:vertical;overflow:auto;white-space:pre-wrap}.shared-memo.is-expanded textarea{height:280px!important;max-height:56vh}.shared-memo .memo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.shared-memo .memo-heading-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}.shared-memo .memo-expand,.shared-memo .memo-visibility{margin:0;padding:2px 7px;font-size:11px;white-space:nowrap}.shared-memo .memo-status{box-sizing:border-box;height:35px;min-height:35px;max-height:35px;line-height:16px;margin:5px 0;overflow:hidden;overflow-wrap:anywhere}.shared-memo .memo-status:empty{visibility:hidden}
+.shared-memo textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #bad0c3;border-radius:8px;padding:11px;font:13px/1.75 system-ui,sans-serif;background:white;color:#263a30;height:150px;min-height:100px;max-height:48vh;resize:vertical;overflow:auto;white-space:pre-wrap}.shared-memo.is-expanded textarea{height:330px!important;max-height:62vh}.shared-memo .memo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.shared-memo .memo-heading-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}.shared-memo .memo-expand,.shared-memo .memo-visibility{margin:0;padding:2px 7px;font-size:11px;white-space:nowrap}.shared-memo .memo-status{box-sizing:border-box;margin:5px 0;line-height:1.5;overflow-wrap:anywhere}.shared-memo .memo-status:empty{display:none}
 .shared-memo.is-collapsed textarea,.shared-memo.is-collapsed .memo-status{display:none}.shared-memo.is-collapsed{padding-bottom:0}
 .shared-memo button{border:1px solid #bed0c6;background:#f2f8f5;color:#246348;border-radius:6px;padding:5px 9px;margin:6px 6px 0 0;cursor:pointer;font-size:12px}
 .shared-memo button:disabled{opacity:.5;cursor:not-allowed}.shared-memo .memo-actions{display:flex;align-items:center;flex-wrap:wrap}.shared-memo summary{cursor:pointer;margin-top:7px;color:#315b7a}
@@ -231,7 +231,7 @@ function mount(popup,id,serviceCode,name){
   clearTimeout(timer);
   if(!active||!input||!hasSnapshot||saveBusy||conflicted||!dirty||!user||!authorized)return;
   const body=input.value,expected=revision,editSeq=seq;
-  saveBusy=true;status('保存中…');
+  saveBusy=true; // Automatic saving continues silently; errors remain visible.
   try{
    await db.runTransaction(async tx=>{
     const snap=await tx.get(ref),actual=snap.exists?Number(snap.data().revision||0):0;
