@@ -220,6 +220,8 @@ function mount(popup,id,serviceCode,name){
  popup.querySelector('.shared-memo')?.remove();
  const facilityKey=`${id}_${serviceCode}`;
  const el=document.createElement('section');el.className='shared-memo';popup.appendChild(el);
+ // Wheel/drag gestures in the memo should not reach the underlying map.
+ if(window.L?.DomEvent){L.DomEvent.disableScrollPropagation(el);L.DomEvent.disableClickPropagation(el);}
  let unsub=null,active=true,timer=null,seq=0,saveBusy=false,dirty=false,conflicted=false;
  let baseline='',revision=0,input=null,hasSnapshot=false,visibilityUpdater=null;
  const ref=db?.collection('facilityMemos').doc(facilityKey);
@@ -271,7 +273,7 @@ function mount(popup,id,serviceCode,name){
   const popupContent=popup.parentElement;
   const popupWrapper=popup.closest('.leaflet-popup-content-wrapper');
   const applyWidth=wide=>{if(popupContent){popupContent.style.width=wide?'520px':'';popupContent.style.maxWidth=wide?'520px':'';}if(popupWrapper){popupWrapper.style.width=wide?'560px':'';popupWrapper.style.maxWidth=wide?'560px':'';}}
-  const expand=el.querySelector('.memo-expand');expand.addEventListener('click',()=>{const next=!el.classList.contains('is-expanded');el.classList.toggle('is-expanded',next);expand.textContent=next?'戻す':'広げる';expand.setAttribute('aria-expanded',String(next));applyWidth(next);setTimeout(()=>{try{window.dispatchEvent(new Event('resize'))}catch{}},60);});
+  const expand=el.querySelector('.memo-expand');expand.addEventListener('click',()=>{const next=!el.classList.contains('is-expanded');el.classList.toggle('is-expanded',next);expand.textContent=next?'戻す':'広げる';expand.setAttribute('aria-expanded',String(next));applyWidth(next);/* Memo width changes must not trigger a global map resize. */});
   const hideBtn=el.querySelector('.memo-visibility');
   function applyCollapsed(hidden){
    el.classList.toggle('is-collapsed',hidden);
