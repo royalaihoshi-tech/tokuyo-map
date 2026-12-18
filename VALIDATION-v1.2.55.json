@@ -1,0 +1,330 @@
+{
+  "version": "1.2.55",
+  "date": "2026-12-18",
+  "result": "passed",
+  "facilityCount": 95,
+  "validCoordinates": 95,
+  "missingCoordinates": 0,
+  "duplicateIds": 0,
+  "duplicateCoordinatePairs": 0,
+  "catalogCopiesAgree": true,
+  "csvCoordinatesAgree": true,
+  "facilityIdentityAndBasicInfoPreserved": true,
+  "coordinateEvidenceRecords": 95,
+  "addressConflictNotes": 1,
+  "modifiedExistingFiles": [
+    "carehouse-map.js",
+    "carehouses-catalog.json",
+    "carehouses-directory.html",
+    "carehouses.json",
+    "favorites-page.js",
+    "favorites.html",
+    "index.html"
+  ],
+  "unchangedOriginalFileCount": 50,
+  "tokuyoDatasetUnchanged": true,
+  "authenticationSharedMemoAndWaitingOverrideFilesUnchanged": true,
+  "syntaxChecks": [
+    "carehouse-map.js",
+    "favorites-page.js",
+    "index.html inline scripts",
+    "favorites.html inline scripts",
+    "carehouses-directory.html inline scripts"
+  ],
+  "baselineSha256": "dc205ded851494b9d9c3e319804665257da589b0e5f680d4f6e9b7aa51fbc6f7",
+  "browserChecks": {
+    "result": "passed",
+    "testCount": 19,
+    "engine": "Playwright Chromium",
+    "browserVersion": "151.0.7922.34",
+    "scope": [
+      "Isolated rendered host for unchanged carehouse-map.js and real Leaflet 1.9.4; main staff login/backend not exercised",
+      "Actual unchanged favorites.html in a fresh browser context; Firebase SDK loads replaced with inert scripts to keep test signed out and avoid all backend activity",
+      "Map tiles omitted in care-layer host and fulfilled with transparent tiles on favorites page; no geocoding responses supplied"
+    ],
+    "checks": [
+      {
+        "name": "95 static catalog records loaded",
+        "passed": true
+      },
+      {
+        "name": "Care layer defaults OFF with no rendered care pins",
+        "passed": true
+      },
+      {
+        "name": "Enabling renders exactly 95 named markers at catalog coordinates",
+        "passed": true,
+        "details": {
+          "markerCount": 95
+        }
+      },
+      {
+        "name": "All 95 name labels remain displayed without hover at zoom 8",
+        "passed": true
+      },
+      {
+        "name": "All 95 name labels remain displayed without hover at zoom 11",
+        "passed": true
+      },
+      {
+        "name": "All 95 name labels remain displayed without hover at zoom 15",
+        "passed": true
+      },
+      {
+        "name": "Five repeated OFF/ON cycles preserve exactly 95 markers without duplicates",
+        "passed": true
+      },
+      {
+        "name": "Repeated setVisible(true) is idempotent",
+        "passed": true
+      },
+      {
+        "name": "Reload after ON resets care layer to OFF",
+        "passed": true
+      },
+      {
+        "name": "Care layer makes no geocoding requests",
+        "passed": true
+      },
+      {
+        "name": "Care host has no script or console errors",
+        "passed": true
+      },
+      {
+        "name": "Legacy saved favorites initially expose the two stale coordinate snapshots",
+        "passed": true
+      },
+      {
+        "name": "Favorites refreshes both carehouse and Tokuyo markers from current catalogs",
+        "passed": true,
+        "details": {
+          "markerCount": 2
+        }
+      },
+      {
+        "name": "Favorites refresh leaves exactly two rendered markers",
+        "passed": true
+      },
+      {
+        "name": "Saved favorite snapshots and all preexisting localStorage values remain byte-for-byte unchanged",
+        "passed": true
+      },
+      {
+        "name": "Personal memo retains exact text and line break",
+        "passed": true
+      },
+      {
+        "name": "Favorites refresh makes no geocoding requests",
+        "passed": true
+      },
+      {
+        "name": "Favorites has no script or console errors",
+        "passed": true
+      },
+      {
+        "name": "All tested app files remain byte-for-byte unchanged during verification",
+        "passed": true
+      }
+    ],
+    "testedFilesSha256": {
+      "carehouse-map.js": "177be697f6bd20e9c07d8684bca23dedaa379f6fe723ad89d9a2d535432e599e",
+      "carehouses-catalog.json": "135e8004f59cc181af0e46403fbc0b3b9cbe57b1bbb3e25c15689c6eaf4fb76b",
+      "favorites.html": "2a64f0cd6b2c9ed9e711c6648b58e5add2f9620d68149534101ba90129fd611f",
+      "favorites-page.js": "678da0737d20ae1161533ed2d12b7b32ca5bb740546bf73e27ab98ec2a6b41b8",
+      "favorites.js": "c6057b57565943d29ceb479adc1ff63cbd6195982cbe5f169593828b0febadb5",
+      "facilities.json": "dfe25e56e5ef770ff40ab6777b4cfb21dd23b90a821fa6fa27efe977e54f0754"
+    },
+    "carehouseDefaultVisible": false,
+    "renderedCarehouseMarkers": 95,
+    "labels": [
+      {
+        "zoom": 8,
+        "labelCount": 95,
+        "allHaveVisibleCss": true
+      },
+      {
+        "zoom": 11,
+        "labelCount": 95,
+        "allHaveVisibleCss": true
+      },
+      {
+        "zoom": 15,
+        "labelCount": 95,
+        "allHaveVisibleCss": true
+      }
+    ],
+    "toggleCycles": [
+      {
+        "cycle": 1,
+        "offPins": 0,
+        "onPins": 95
+      },
+      {
+        "cycle": 2,
+        "offPins": 0,
+        "onPins": 95
+      },
+      {
+        "cycle": 3,
+        "offPins": 0,
+        "onPins": 95
+      },
+      {
+        "cycle": 4,
+        "offPins": 0,
+        "onPins": 95
+      },
+      {
+        "cycle": 5,
+        "offPins": 0,
+        "onPins": 95
+      }
+    ],
+    "favoritesStorageUnchanged": true,
+    "personalMemoUnchanged": true,
+    "liveAuthenticationTested": false,
+    "deployedSiteTested": false,
+    "baseMapTilesUsed": false
+  },
+  "independentCoordinateAudit": {
+    "status": "pass_with_documented_caveats",
+    "summary": {
+      "uniqueIds": 95,
+      "duplicateIds": {},
+      "missingIds": [],
+      "extraIds": [],
+      "exactCoordinateDuplicates": [],
+      "countsPassing": {
+        "catalogIdentityExact": 95,
+        "numericCoordinatesFinite": 95,
+        "withinLooseChibaSanityEnvelope": 95,
+        "catalogCoordinateValuesEqual": 95,
+        "primarySourceUrlValid": 95,
+        "additionalSourceUrlsValid": 95,
+        "standaloneEvidencePresent": 95,
+        "coordinatesPresentInStandaloneEvidence": 95,
+        "requiredMethodMetadataPresent": 95
+      },
+      "failedChecks": {
+        "catalogIdentityExact": [],
+        "numericCoordinatesFinite": [],
+        "withinLooseChibaSanityEnvelope": [],
+        "catalogCoordinateValuesEqual": [],
+        "primarySourceUrlValid": [],
+        "additionalSourceUrlsValid": [],
+        "standaloneEvidencePresent": [],
+        "coordinatesPresentInStandaloneEvidence": [],
+        "requiredMethodMetadataPresent": []
+      },
+      "evidenceFileReferences": 94,
+      "uniqueEvidenceFiles": 94,
+      "recordsWithEvidenceFileReferences": 68,
+      "missingEvidenceFiles": [],
+      "normalizedFullAddressMatches": 88,
+      "documentedAddressVariations": 7,
+      "unexplainedAddressDifferences": [],
+      "observedCoordinateRange": {
+        "latMin": 35.05321631,
+        "latMax": 36.00642609,
+        "lngMin": 139.8242422,
+        "lngMax": 140.851778
+      },
+      "looseSanityEnvelope": {
+        "latMin": 34.8,
+        "latMax": 36.2,
+        "lngMin": 139.65,
+        "lngMax": 141.0,
+        "interpretation": "Coarse sanity screen only; not a GIS municipal-boundary test."
+      },
+      "sourceTypeCounts": {
+        "official_google_maps_marker": 29,
+        "google_maps_facility_poi": 37,
+        "official_marker_js": 2,
+        "mapion_facility_poi": 9,
+        "official_embedded_google_map": 4,
+        "official_google_mymaps_marker": 1,
+        "municipal_official_facility_map_link": 2,
+        "yahoo_maps_facility_poi": 1,
+        "official_google_my_maps_marker": 1,
+        "official_site_and_named_google_maps_marker": 6,
+        "named_google_maps_marker": 2,
+        "municipal_carehouse_map_marker": 1
+      },
+      "precisionTypeCounts": {
+        "facility_marker": 39,
+        "facility_poi": 25,
+        "official_facility_building": 5,
+        "facility": 24,
+        "official_facility_site": 2
+      },
+      "coordinateBlockersFound": 0,
+      "requiresFurtherFactualResearchIds": []
+    },
+    "verdict": "All95 expected records are present exactly once, every ID/name/input-address matches the catalog, and all95 coordinate pairs agree with their standalone evidence and current catalog snapshot. No exact coordinate duplicates, missing evidence files or unexplained proximity collisions were found. Retain the documented1947-1/1947-3 address discrepancy and shared-building/site precision notes."
+  },
+  "correctionStatistics": {
+    "total": 95,
+    "coordinateCount": 95,
+    "previousCoordinateCount": 89,
+    "newCoordinates": 6,
+    "movedOver500m": 29,
+    "movedOver1000m": 29,
+    "duplicateCoordinates": [],
+    "sourceTypes": {
+      "official_google_maps_marker": 29,
+      "google_maps_facility_poi": 37,
+      "official_marker_js": 2,
+      "mapion_facility_poi": 9,
+      "official_embedded_google_map": 4,
+      "official_google_mymaps_marker": 1,
+      "municipal_official_facility_map_link": 2,
+      "yahoo_maps_facility_poi": 1,
+      "official_google_my_maps_marker": 1,
+      "official_site_and_named_google_maps_marker": 6,
+      "named_google_maps_marker": 2,
+      "municipal_carehouse_map_marker": 1
+    },
+    "largestCorrections": [
+      {
+        "name": "ケアハウスびおとーぷ",
+        "meters": 24752.7
+      },
+      {
+        "name": "ケアハウス楠の木ホーム",
+        "meters": 23352.2
+      },
+      {
+        "name": "多古ケアハウス",
+        "meters": 22518.7
+      },
+      {
+        "name": "ケアハウスマリンピア銚子",
+        "meters": 11507.1
+      },
+      {
+        "name": "ケアハウスまんぼう",
+        "meters": 8244.2
+      },
+      {
+        "name": "ケアハウス行徳翔裕園",
+        "meters": 8139.5
+      },
+      {
+        "name": "ケアハウスかすが苑",
+        "meters": 7741.5
+      },
+      {
+        "name": "ケアハウス第２かすが苑",
+        "meters": 7598.8
+      },
+      {
+        "name": "ケアハウス日夕苑",
+        "meters": 7167.5
+      },
+      {
+        "name": "ケアハウス希望の里",
+        "meters": 6504.1
+      }
+    ]
+  }
+}

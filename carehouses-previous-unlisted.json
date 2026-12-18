@@ -1,0 +1,19 @@
+[
+  {
+    "id": "9900001074",
+    "serviceCode": 990,
+    "name": "ケアハウス茂原",
+    "address": "茂原市御蔵芝39-1",
+    "phone": "0475-34-9103",
+    "capacity": 15,
+    "lat": 35.4749817,
+    "lng": 140.3666293,
+    "website": "https://www.city.mobara.chiba.jp/0000002725.html",
+    "coordinateStatus": "同一施設群・近接番地の参考位置（敷地位置未検証）",
+    "coordinateSource": "特養「特別養護老人ホーム光風荘」の座標を参考使用。所在地差がある場合は敷地位置未確認",
+    "source": "https://www.pref.chiba.lg.jp/koufuku/opendata/documents/keihi080201.pdf",
+    "category": "ケアハウス",
+    "sourceNo": 74,
+    "websiteStatus": "検索確認：施設／自治体／事業者の案内ページ"
+  }
+]

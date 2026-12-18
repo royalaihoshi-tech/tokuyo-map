@@ -8,8 +8,8 @@ const layer=L.layerGroup();
 // 起動時・再ログイン時は、以前の表示設定にかかわらずケアハウスを非表示にする。
 // ON/OFFは現在開いているページ内だけで有効。
 let careVisible=false;
-// 90施設の台帳：位置未確認施設も確認できるよう専用一覧へリンク。
-const careDirectoryLink=document.createElement('a');careDirectoryLink.href='./carehouses-directory.html';careDirectoryLink.target='_blank';careDirectoryLink.rel='noopener noreferrer';careDirectoryLink.textContent='📋 ケアハウス90施設一覧';careDirectoryLink.style.cssText='display:block;margin:7px 12px;padding:8px;border:1px solid #b8d8b7;border-radius:8px;text-align:center;color:#267050;background:#f5fff1;font-size:12px;font-weight:700;text-decoration:none';
+// 確認済みの施設地点と施設案内を専用一覧からも開けるようにする。
+const careDirectoryLink=document.createElement('a');careDirectoryLink.href='./carehouses-directory.html';careDirectoryLink.target='_blank';careDirectoryLink.rel='noopener noreferrer';careDirectoryLink.textContent='📋 ケアハウス95施設一覧';careDirectoryLink.style.cssText='display:block;margin:7px 12px;padding:8px;border:1px solid #b8d8b7;border-radius:8px;text-align:center;color:#267050;background:#f5fff1;font-size:12px;font-weight:700;text-decoration:none';
 const side=document.querySelector('.side');if(side){const h=side.querySelector('.footer');if(h)h.before(careDirectoryLink);else side.append(careDirectoryLink)}
 const filterBar=document.querySelector('.toolbar-filters');
 const toggle=document.createElement('button');
@@ -52,14 +52,14 @@ toggle.addEventListener('click',()=>{
 update();
 function paint(f){const div=document.createElement('div');div.className='carehouse-popup';const website=window.TokuyoFacilityWebsites?.get(f.id,990)||f.website;
  const site=website&&/^https:\/\//.test(website)?`<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(website)}">🌐 施設の公式サイト ↗</a>`:'<span>公式サイト未登録</span>';
- div.innerHTML=`<span class="carehouse-kind">ケアハウス</span><h3>${escapeHtml(f.name)}</h3><p>📍 ${escapeHtml(f.address)}</p><p>電話：${escapeHtml(f.phone||'未確認')}</p><p>定員：${Number.isFinite(Number(f.capacity))?escapeHtml(f.capacity)+'人':'未確認'}</p>${f.coordinateStatus&&/住所検索|参考位置|近接番地|暫定位置/.test(f.coordinateStatus)?'<p class="carehouse-geocode-warning">※ このピンは参考位置です。実際の施設所在地を示すものではありません。住所を確認してください。</p>':''}<div class="carehouse-links">${site}<a href="${escapeHtml(sourceLink)}" target="_blank" rel="noopener noreferrer">千葉県の施設一覧 ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent('千葉県'+f.address+' '+f.name)}" target="_blank" rel="noopener noreferrer">住所で地図検索 ↗</a></div><button type="button" class="carehouse-favorite">♥ お気に入り</button><button type="button" class="carehouse-edit-website" style="margin-left:8px">公式サイトURL編集</button><div class="carehouse-editor-host"></div>`;
+ div.innerHTML=`<span class="carehouse-kind">ケアハウス</span><h3>${escapeHtml(f.name)}</h3><p>📍 ${escapeHtml(f.address)}</p><p>電話：${escapeHtml(f.phone||'未確認')}</p><p>定員：${Number.isFinite(Number(f.capacity))?escapeHtml(f.capacity)+'人':'未確認'}</p>${f.coordinateAddressNote?`<p class="carehouse-geocode-warning">${escapeHtml(f.coordinateAddressNote)}</p>`:''}${f.coordinateStatus&&/住所検索|参考位置|近接番地|暫定位置/.test(f.coordinateStatus)?'<p class="carehouse-geocode-warning">※ このピンは参考位置です。実際の施設所在地を示すものではありません。住所を確認してください。</p>':''}<div class="carehouse-links">${site}<a href="${escapeHtml(sourceLink)}" target="_blank" rel="noopener noreferrer">千葉県の施設一覧 ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(f.lat+','+f.lng)}" target="_blank" rel="noopener noreferrer">施設の位置を確認 ↗</a></div><button type="button" class="carehouse-favorite">♥ お気に入り</button><button type="button" class="carehouse-edit-website" style="margin-left:8px">公式サイトURL編集</button><div class="carehouse-editor-host"></div>`;
  const btn=div.querySelector('.carehouse-favorite');const renderFav=()=>btn.classList.toggle('is-favorite',!!window.TokuyoFavorites?.isFavorite(f));renderFav();btn.onclick=()=>{window.TokuyoFavorites?.set(f,!window.TokuyoFavorites?.isFavorite(f));renderFav()};
  const host=div.querySelector('.carehouse-editor-host');div.querySelector('.carehouse-edit-website').onclick=()=>{if(host.firstChild){host.replaceChildren();return}const frm=document.createElement('form');frm.className='carehouse-link-editor';const input=document.createElement('input');input.type='url';input.placeholder='https://...';input.required=true;input.value=window.TokuyoFacilityWebsites?.get(f.id,990)||f.website||'';const save=document.createElement('button');save.textContent='保存';save.type='submit';const msg=document.createElement('span');msg.style.fontSize='11px';frm.append(input,save,msg);host.replaceChildren(frm);frm.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{await window.TokuyoFacilityWebsites.set(f.id,990,input.value,f.website);msg.textContent='保存しました';}catch(err){msg.textContent=err.message||'保存に失敗しました'}finally{save.disabled=false}};};
  const memoHost=document.createElement('div');memoHost.className='carehouse-shared-memo';div.append(memoHost);if(window.TokuyoSharedMemos)window.TokuyoSharedMemos.mount(div,f.id,'990',f.name);
  return div;
 }
-// All 90 records have static display coordinates; no address API or localStorage coordinate lookups.
-// Some are approximate reference points based on neighboring map records, NOT the facility itself.
+// Facility coordinates are static; missing locations are not rendered; no address API or localStorage coordinate lookups.
+// Coordinates are verified facility map points; shared building/site access points are documented in the catalog.
 const markersById=new Map();
 function validGeo(lat,lng){return Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=34.85&&lat<=36.2&&lng>=139.6&&lng<=141.1}
 function addCarePin(f){
@@ -76,8 +76,7 @@ fetch('./carehouses-catalog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Er
  careData=(data.facilities||[]).filter(f=>f.id&&f.address);
  for(const f of careData)addCarePin(f);
  update();
- const approx=careData.filter(f=>/暫定位置/.test(f.coordinateStatus||'')).length;
- geoStats.textContent='ケアハウス '+markersById.size+'/'+careData.length+'施設を表示（うち参考位置'+approx+'施設・住所要確認）';
+ geoStats.textContent='ケアハウス '+markersById.size+'/'+careData.length+'施設の位置を登録済み';
 }).catch(err=>{console.warn('Carehouse map',err);toggle.title='ケアハウスのデータを取得できませんでした'});
 window.TokuyoCarehouses={setVisible(value){careVisible=!!value;update()},isVisible:()=>careVisible,setMode(value){this.setVisible(value==='care'||value==='both')},getMode:()=>careVisible?'both':'tokuyo'};
 })();

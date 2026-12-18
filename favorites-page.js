@@ -121,7 +121,11 @@ $('search').addEventListener('input',render);$('sort').addEventListener('change'
 $('personal-note').addEventListener('input',()=>{$('clear').disabled=!Object.keys(api.read()).length&&!$('personal-note').value});
 window.addEventListener('storage',e=>{if(e.key===api.STORAGE_KEY)render();if(e.key===NOTE_KEY){$('personal-note').value=e.newValue||'';$('print-memo-text').textContent=$('personal-note').value}});window.addEventListener('tokuyo-favorites-changed',render);
 render();
-fetch('./facilities.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('施設データを取得できません');return r.json()}).then(d=>{live=new Map((d.facilities||[]).map(f=>[api.idFor(f),f]));render()}).catch(e=>console.info('登録時の施設情報を使用します',e.message));
+// Resolve saved registrations against both current catalogs, including corrected carehouse coordinates.
+Promise.allSettled(['./facilities.json','./carehouses-catalog.json'].map(url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(url+'を取得できません');return r.json()}))).then(results=>{
+ for(const result of results){if(result.status==='fulfilled'){for(const f of result.value.facilities||[])live.set(api.idFor(f),f)}else console.info('登録時の施設情報を使用します',result.reason?.message)}
+ render();
+});
 // Optional curated image index; never blocks favorite cards or shared memo loading.
 fetch('./facility-images.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).then(data=>{
  const entries=data&&typeof data==='object'?(data.images||data):{};
